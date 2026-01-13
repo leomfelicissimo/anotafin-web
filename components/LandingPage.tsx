@@ -141,6 +141,162 @@ export function LandingPage() {
         </div>
       </div>
 
+      {/* Screenshots Section */}
+      <div className="px-6 py-16 bg-white/50">
+        <div className="max-w-6xl mx-auto">
+          <motion.h2
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-3xl md:text-4xl font-bold text-center text-foreground mb-4"
+          >
+            Veja o Anotafin em Ação
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-center text-gray-600 mb-12 text-lg"
+          >
+            Interface simples e intuitiva para você ter controle total dos seus gastos
+          </motion.p>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Screenshot 1: Criação de conta */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 overflow-hidden"
+            >
+              <img
+                src="/crie-conta-facilmente.png"
+                alt="Criação de conta fácil e rápida"
+                className="w-full h-auto rounded-2xl"
+              />
+              <h3 className="text-lg font-bold text-foreground mt-4 mb-2">Criação de Conta</h3>
+              <p className="text-sm text-gray-600">
+                Comece em segundos. Cadastro simples e rápido.
+              </p>
+            </motion.div>
+
+            {/* Screenshot 2: Anotação de despesas */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 overflow-hidden"
+            >
+              <img
+                src="/anote-despesas-mes-a-mes.png"
+                alt="Anote despesas mês a mês"
+                className="w-full h-auto rounded-2xl"
+              />
+              <h3 className="text-lg font-bold text-foreground mt-4 mb-2">Anote Despesas</h3>
+              <p className="text-sm text-gray-600">
+                Registre seus gastos de forma rápida e organizada.
+              </p>
+            </motion.div>
+
+            {/* Screenshot 3: Categorização */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 overflow-hidden"
+            >
+              <img
+                src="/anote-despesas-facilmente.png"
+                alt="Categorização de despesas"
+                className="w-full h-auto rounded-2xl"
+              />
+              <h3 className="text-lg font-bold text-foreground mt-4 mb-2">Categorização</h3>
+              <p className="text-sm text-gray-600">
+                Organize por categorias: Mercado, Restaurante, Transporte e mais.
+              </p>
+            </motion.div>
+
+            {/* Screenshot 4: Acompanhamento do mês */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 overflow-hidden"
+            >
+              <img
+                src="/acompanhe-despesas-do-mes.png"
+                alt="Acompanhe despesas do mês"
+                className="w-full h-auto rounded-2xl"
+              />
+              <h3 className="text-lg font-bold text-foreground mt-4 mb-2">Visão do Mês</h3>
+              <p className="text-sm text-gray-600">
+                Veja o total gasto no mês e suas despesas recentes.
+              </p>
+            </motion.div>
+
+            {/* Screenshot 5: Histórico anual */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+              className="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 overflow-hidden"
+            >
+              <img
+                src="/tenha-uma-visao-do-ano.png"
+                alt="Histórico completo de despesas"
+                className="w-full h-auto rounded-2xl"
+              />
+              <h3 className="text-lg font-bold text-foreground mt-4 mb-2">Histórico Completo</h3>
+              <p className="text-sm text-gray-600">
+                Acompanhe seus gastos mês a mês ao longo do ano.
+              </p>
+            </motion.div>
+
+            {/* Screenshot 6: Ranking */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5 }}
+              className="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 overflow-hidden"
+            >
+              <img
+                src="/veja-um-ranking-dos-maiores-gastos.png"
+                alt="Ranking dos maiores gastos"
+                className="w-full h-auto rounded-2xl"
+              />
+              <h3 className="text-lg font-bold text-foreground mt-4 mb-2">Ranking de Gastos</h3>
+              <p className="text-sm text-gray-600">
+                Descubra onde você mais gasta e tenha insights valiosos.
+              </p>
+            </motion.div>
+
+            {/* Screenshot 7: Multiacesso */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.6 }}
+              className="bg-white rounded-3xl p-4 shadow-lg border border-gray-100 overflow-hidden md:col-span-2 lg:col-span-1"
+            >
+              <img
+                src="/multiacesso-casal.png"
+                alt="Multiacesso para casais e famílias"
+                className="w-full h-auto rounded-2xl"
+              />
+              <h3 className="text-lg font-bold text-foreground mt-4 mb-2">Para Casais</h3>
+              <p className="text-sm text-gray-600">
+                Compartilhe com seu parceiro e tenham visão unificada dos gastos.
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
       {/* Pricing Section */}
       <div className="px-6 py-16">
         <div className="max-w-4xl mx-auto">
