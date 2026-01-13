@@ -75,6 +75,9 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=sua-chave-anon
 # Encontre em: Supabase Dashboard > Settings > Database > Connection string
 DATABASE_URL="postgresql://postgres.[ref]:6543/postgres?pgbouncer=true"
 DIRECT_URL="postgresql://postgres.[ref]:[PASSWORD]@[HOST]:5432/postgres"
+
+# SEO (opcional, mas recomendado para produção)
+NEXT_PUBLIC_SITE_URL=https://anotafin.com
 ```
 
 ### 3. Criar as Tabelas
@@ -116,6 +119,17 @@ Abra [http://localhost:3000](http://localhost:3000).
 - `GET/POST /api/family` - Buscar/criar família do usuário
 - `GET/POST/DELETE /api/expenses` - CRUD de despesas
 - `GET/POST/PATCH /api/invitations` - Gerenciar convites
+
+## SEO
+
+A aplicação inclui configuração completa de SEO:
+
+- **Metadata**: Open Graph, Twitter Cards, keywords
+- **Sitemap**: Gerado automaticamente em `/sitemap.xml`
+- **Robots.txt**: Configurado em `/robots.txt` e `/robots` (Next.js route)
+- **Structured Data**: Pronto para adicionar JSON-LD se necessário
+
+Configure `NEXT_PUBLIC_SITE_URL` no `.env.local` com a URL de produção para otimizar o SEO.
 
 ## Migrando para Outro Banco
 

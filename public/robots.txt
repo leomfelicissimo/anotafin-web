@@ -1,0 +1,7 @@
+# robots.txt for Anotafin
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://anotafin.com/sitemap.xml
