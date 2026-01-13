@@ -30,7 +30,7 @@ export function LandingPage() {
           >
             <img
               src="/anotadin-logo.png"
-              alt="Anotadin Logo"
+              alt="Anotafin Logo"
               className="w-32 h-32 object-contain drop-shadow-lg"
             />
           </motion.div>

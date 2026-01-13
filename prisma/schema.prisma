@@ -1,4 +1,4 @@
-// Prisma Schema for Anotadin
+// Prisma Schema for Anotafin
 // This schema matches the Supabase database structure
 
 generator client {

@@ -106,14 +106,14 @@ export function LoginScreen() {
           >
             <img
               src="/anotadin-logo.png"
-              alt="Anotadin Logo"
+              alt="Anotafin Logo"
               className="w-32 h-32 object-contain drop-shadow-lg"
             />
           </motion.div>
         </div>
         
         <h1 className="text-4xl font-bold text-foreground mb-2 text-center">
-          Anotadin
+          Anotafin
         </h1>
         <p className="text-gray-500 text-center mb-8">
           Controle de gastos para casais

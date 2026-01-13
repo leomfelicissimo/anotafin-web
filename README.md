@@ -1,4 +1,4 @@
-# Anotadin
+# Anotafin
 
 App simples para casais/famílias anotarem despesas. Focado em baixa fricção, design feliz e agilidade.
 

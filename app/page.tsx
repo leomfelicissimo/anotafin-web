@@ -113,9 +113,9 @@ export default function Page() {
           <motion.div
             key="ranking"
             className="absolute inset-0 w-full h-full"
-            initial={{ x: view === "home" ? "100%" : "-100%" }}
+            initial={{ x:  view === "ranking" ? "100%" : "-100%" }}
             animate={{ x: 0 }}
-            exit={{ x: view === "home" ? "100%" : "-100%" }}
+            exit={{ x: view === "ranking" ? "100%" : "-100%" }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}
