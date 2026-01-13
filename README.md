@@ -1,36 +1,128 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Anotadin
 
-## Getting Started
+App simples para casais/famílias anotarem despesas. Focado em baixa fricção, design feliz e agilidade.
 
-First, run the development server:
+## Arquitetura
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                      Frontend                           │
+│  ┌─────────────────────────────────────────────────┐   │
+│  │  Next.js + React + Tailwind + Framer Motion     │   │
+│  └─────────────────────────────────────────────────┘   │
+│                         │                               │
+│         ┌───────────────┴───────────────┐              │
+│         ▼                               ▼              │
+│  ┌─────────────┐                ┌─────────────────┐    │
+│  │  Supabase   │                │   API Routes    │    │
+│  │    Auth     │                │   (Next.js)     │    │
+│  │  (apenas)   │                │                 │    │
+│  └─────────────┘                └────────┬────────┘    │
+└──────────────────────────────────────────┼─────────────┘
+                                           │
+                                           ▼
+                                   ┌───────────────┐
+                                   │    Prisma     │
+                                   │     ORM       │
+                                   └───────┬───────┘
+                                           │
+                                           ▼
+                                   ┌───────────────┐
+                                   │  PostgreSQL   │
+                                   │  (Supabase)   │
+                                   └───────────────┘
+```
+
+**Supabase Auth**: Usado APENAS para autenticação (login/signup)
+**Prisma**: Usado para TODAS as operações de banco de dados
+**API Routes**: Intermediam as requisições do frontend para o Prisma
+
+## Funcionalidades
+
+- **Mobile First**: Design otimizado para celulares
+- **Rápido**: Adicione despesas em segundos
+- **Ranking**: Veja onde você mais gasta
+- **Histórico**: Gastos por mês
+- **Multi-usuário**: Convide familiares para compartilhar despesas
+- **Design Brasileiro**: Cores suaves inspiradas na bandeira
+
+## Tecnologias
+
+- [Next.js](https://nextjs.org/) - Framework React
+- [Prisma](https://www.prisma.io/) - ORM para banco de dados
+- [Supabase Auth](https://supabase.com/) - Autenticação
+- [Tailwind CSS](https://tailwindcss.com/) - Estilização
+- [Framer Motion](https://www.framer.com/motion/) - Animações
+
+## Configuração
+
+### 1. Instalar Dependências
+
+```bash
+npm install
+```
+
+### 2. Configurar Variáveis de Ambiente
+
+Crie um arquivo `.env.local` na raiz do projeto:
+
+```env
+# Supabase Auth
+NEXT_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sua-chave-anon
+
+# Prisma - Database Connection
+# Encontre em: Supabase Dashboard > Settings > Database > Connection string
+DATABASE_URL="postgresql://postgres.[ref]:6543/postgres?pgbouncer=true"
+DIRECT_URL="postgresql://postgres.[ref]:[PASSWORD]@[HOST]:5432/postgres"
+```
+
+### 3. Criar as Tabelas
+
+```bash
+# Gerar Prisma Client
+npm run db:generate
+
+# Criar tabelas no banco
+npm run db:push
+```
+
+### 4. Rodar o Projeto
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` - Servidor de desenvolvimento
+- `npm run build` - Build de produção
+- `npm run db:generate` - Gera Prisma Client
+- `npm run db:push` - Aplica schema ao banco
+- `npm run db:migrate` - Cria migration
+- `npm run db:studio` - Interface visual do banco
 
-## Learn More
+## Estrutura do Banco
 
-To learn more about Next.js, take a look at the following resources:
+- **families**: Grupos familiares
+- **family_members**: Usuários em cada família
+- **expenses**: Despesas
+- **invitations**: Convites para novos membros
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `GET/POST /api/family` - Buscar/criar família do usuário
+- `GET/POST/DELETE /api/expenses` - CRUD de despesas
+- `GET/POST/PATCH /api/invitations` - Gerenciar convites
 
-## Deploy on Vercel
+## Migrando para Outro Banco
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Como usamos Prisma, é fácil migrar para outro provedor:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Atualize o `DATABASE_URL` e `DIRECT_URL` no `.env.local`
+2. Execute `npm run db:push`
+3. Pronto!
+
+O Prisma abstrai as diferenças entre bancos PostgreSQL, MySQL, SQLite, etc.

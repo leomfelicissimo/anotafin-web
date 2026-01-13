@@ -1,0 +1,80 @@
+// Prisma Schema for Anotadin
+// This schema matches the Supabase database structure
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Family {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  // Relations
+  members    FamilyMember[]
+  expenses   Expense[]
+  invitations Invitation[]
+
+  @@map("families")
+}
+
+model FamilyMember {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  familyId  String   @map("family_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  // Relations
+  family Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, familyId])
+  @@index([userId], map: "idx_family_members_user_id")
+  @@index([familyId], map: "idx_family_members_family_id")
+  @@map("family_members")
+}
+
+model Expense {
+  id        String   @id @default(uuid()) @db.Uuid
+  familyId String   @map("family_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  amount    Decimal  @db.Decimal(10, 2)
+  category  String
+  date      DateTime @default(now()) @db.Timestamptz(6)
+  note      String?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  // Relations
+  family Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  @@index([familyId], map: "idx_expenses_family_id")
+  @@index([date(sort: Desc)], map: "idx_expenses_date")
+  @@map("expenses")
+}
+
+model Invitation {
+  id        String            @id @default(uuid()) @db.Uuid
+  familyId String            @map("family_id") @db.Uuid
+  email     String
+  status    InvitationStatus  @default(pending)
+  createdAt DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime          @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  // Relations
+  family Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  @@index([email], map: "idx_invitations_email")
+  @@index([familyId], map: "idx_invitations_family_id")
+  @@map("invitations")
+}
+
+enum InvitationStatus {
+  pending
+  accepted
+  rejected
+}
